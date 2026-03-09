@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فندق Loving Homes للكلاب | فخامة وريادة</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #2c7a7b;
+            --secondary: #319795;
+            --accent: #ed8936;
+            --dark: #1a202c;
+            --light: #f7fafc;
+            --white: #ffffff;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+        body { margin: 0; background: var(--light); color: var(--dark); line-height: 1.6; }
+
+        /* الهيدر */
+        header {
+            background: linear-gradient(rgba(44, 122, 123, 0.9), rgba(44, 122, 123, 0.8)), 
+                        url('https://images.unsplash.com/photo-1541599540903-216a46ca1df0?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+            border-bottom: 5px solid var(--accent);
+        }
+
+        /* القائمة الثمانية */
+        nav {
+            background: var(--dark);
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        nav a {
+            color: white;
+            padding: 15px 18px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        nav a:hover { color: var(--accent); background: rgba(255,255,255,0.05); }
+
+        /* الأقسام */
+        section {
+            padding: 70px 10%;
+            display: none;
+            max-width: 1300px;
+            margin: 0 auto;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .active { display: block; }
+
+        h2 { text-align: center; color: var(--primary); font-size: 2.2rem; margin-bottom: 40px; position: relative; }
+        h2::after { content: ''; display: block; width: 60px; height: 4px; background: var(--accent); margin: 10px auto; }
+
+        /* البطاقات */
+        .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+        .card {
+            background: var(--white);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+            transition: var(--transition);
+            text-align: center;
+            border: 1px solid #eee;
+        }
+        .card:hover { transform: translateY(-10px); border-color: var(--primary); }
+
+        /* معرض الصور */
+        .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 15px; }
+        .gallery img { width: 100%; height: 200px; object-fit: cover; border-radius: 12px; transition: var(--transition); cursor: pointer; }
+        .gallery img:hover { filter: brightness(0.7); transform: scale(1.03); }
+
+        /* المرافق المطورة */
+        .facility-row { display: flex; align-items: center; gap: 30px; margin-bottom: 30px; background: white; padding: 20px; border-radius: 15px; flex-wrap: wrap; }
+        .facility-row img { width: 250px; height: 180px; object-fit: cover; border-radius: 10px; }
+        .facility-info { flex: 1; min-width: 250px; }
+
+        /* الأسئلة */
+        .faq-box { background: white; margin-bottom: 10px; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .faq-q { padding: 15px 20px; background: #f8f9fa; cursor: pointer; font-weight: bold; color: var(--primary); display: flex; justify-content: space-between; }
+        .faq-a { padding: 15px 20px; display: none; border-top: 1px solid #eee; line-height: 1.7; color: #555; }
+
+        /* فورم التواصل */
+        form input, form textarea { width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #ddd; border-radius: 8px; }
+        form button { background: var(--primary); color: white; border: none; padding: 12px 30px; border-radius: 8px; cursor: pointer; font-weight: bold; width: 100%; transition: var(--transition); }
+        form button:hover { background: var(--dark); }
+
+        footer { background: var(--dark); color: white; text-align: center; padding: 30px; margin-top: 50px; }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>فندق Loving Homes الملكي</h1>
+    <p>الوجهة الأولى عالمياً لراحة وسعادة الكلاب</p>
+</header>
+
+<nav>
+    <a onclick="showPage('home')">الرئيسية</a>
+    <a onclick="showPage('about')">عن الشركة</a>
+    <a onclick="showPage('services')">الخدمات</a>
+    <a onclick="showPage('packages')">الحزم</a>
+    <a onclick="showPage('facilities')">المرافق</a>
+    <a onclick="showPage('gallery')">الصور</a>
+    <a onclick="showPage('faq')">الأسئلة الشائعة</a>
+    <a onclick="showPage('contact')">التواصل</a>
+</nav>
+
+<section id="home" class="active">
+    <h2>مرحباً بكم في عالمنا</h2>
+    <div class="cards">
+        <div class="card">
+            <h3>بيئة آمنة 100%</h3>
+            <p>نوفر حماية كاملة ومراقبة بالكاميرات على مدار الساعة لكل مرافق الفندق.</p>
+        </div>
+        <div class="card">
+            <h3>عناية ملكية</h3>
+            <p>كل كلب يعامل كفرد من العائلة، مع برامج ترفيه مخصصة لشخصيته.</p>
+        </div>
+        <div class="card">
+            <h3>إشراف بيطري</h3>
+            <p>طاقم طبي متواجد لضمان الحالة الصحية المثالية لجميع النزلاء.</p>
+        </div>
+    </div>
+</section>
+
+<section id="about">
+    <h2>من نحن</h2>
+    <div style="text-align: center; max-width: 800px; margin: 0 auto;">
+        <p>تأسس فندق Loving Homes ليكون المعيار الذهبي في رعاية الحيوانات الأليفة. نحن نؤمن أن الكلاب تستحق عطلة تماماً كالبشر.</p>
+        <p>نمتلك خبرة تزيد عن 15 عاماً في سلوكيات الكلاب، ونوفر بيئة خالية من التوتر (Stress-Free) تساعدهم على الاسترخاء واللعب بحرية.</p>
+    </div>
+</section>
+
+<section id="services">
+    <h2>خدماتنا المميزة</h2>
+    <div class="cards">
+        <div class="card">
+            <h3>السبا والحلاقة</h3>
+            <p>جلسات تنظيف عميق، قص أظافر، وتصفيف شعر بأرقى المستحضرات.</p>
+        </div>
+        <div class="card">
+            <h3>المشي في الطبيعة</h3>
+            <p>نأخذ الكلاب في رحلات يومية للمشي في الغابات والمساحات الخضراء.</p>
+        </div>
+        <div class="card">
+            <h3>الروضة النهارية</h3>
+            <p>خدمة استقبال الكلاب أثناء ساعات عملك لتجنب شعورهم بالوحدة.</p>
+        </div>
+        <div class="card">
+            <h3>تعديل السلوك</h3>
+            <p>جلسات تدريبية مكثفة لحل مشاكل النباح أو الخوف الاجتماعي.</p>
+        </div>
+    </div>
+</section>
+
+<section id="packages">
+    <h2>باقات الإقامة</h2>
+    <div class="cards">
+        <div class="card">
+            <h3>الباقة اليومية</h3>
+            <ul>
+                <li>مرتين مشي يومياً</li>
+                <li>وجبات طعام ممتازة</li>
+                <li>لعب خارجي</li>
+            </ul>
+        </div>
+        <div class="card" style="border: 2px solid var(--accent);">
+            <h3 style="color: var(--accent);">الباقة الملكية (VIP)</h3>
+            <ul>
+                <li>أربع مرات مشي</li>
+                <li>جناح نوم خاص ومكيف</li>
+                <li>بث مباشر لصاحب الكلب</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h3>الباقة الكلاسيكية</h3>
+            <ul>
+                <li>ثلاث مرات مشي</li>
+                <li>جلسة تنظيف أسبوعية</li>
+                <li>منطقة استرخاء هادئة</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h3>باقة التدريب</h3>
+            <ul>
+                <li>إقامة كاملة</li>
+                <li>ساعتين تدريب يومياً</li>
+                <li>تقرير سلوكي شامل</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section id="facilities">
+    <h2>جولة في مرافقنا</h2>
+    <div class="facility-row">
+        <img src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=500&q=60" alt="غرف النوم">
+        <div class="facility-info">
+            <h3>أجنحة النوم الفاخرة</h3>
+            <p>غرف مجهزة بأسرّة طبية مريحة ونظام تحكم بالحرارة لضمان نوم عميق وصحي للكلاب.</p>
+        </div>
+    </div>
+    <div class="facility-row" style="flex-direction: row-reverse;">
+        <img src="https://images.unsplash.com/photo-1535930891776-0c2dfb7fda1a?auto=format&fit=crop&w=500&q=60" alt="الملاعب">
+        <div class="facility-info">
+            <h3>الملاعب الخارجية</h3>
+            <p>ساحات واسعة مغطاة بالعشب الطبيعي، مجهزة بألعاب ذكاء ومسارات جري آمنة تماماً.</p>
+        </div>
+    </div>
+</section>
+
+<section id="gallery">
+    <h2>معرض اللحظات السعيدة</h2>
+    <div class="gallery">
+        <img src="https://images.unsplash.com/photo-1558788353-f76d92427f16">
+        <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b">
+        <img src="https://images.unsplash.com/photo-1517849845537-4d257902454a">
+        <img src="https://images.unsplash.com/photo-1507146426996-ef05306b995a">
+        <img src="https://images.unsplash.com/photo-1537151608828-ea2b11777ee8">
+        <img src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee">
+    </div>
+</section>
+
+<section id="faq">
+    <h2>الأسئلة الشائعة</h2>
+    <div class="faq-box" onclick="toggleFaq(this)">
+        <div class="faq-q">هل تقبلون جميع أنواع الكلاب؟ <span>+</span></div>
+        <div class="faq-a">نعم، نستقبل جميع السلالات، شرط أن تكون التطعيمات مكتملة وغير عدائية تجاه البشر.</div>
+    </div>
+    <div class="faq-box" onclick="toggleFaq(this)">
+        <div class="faq-q">هل يمكنني زيارة الفندق قبل الحجز؟ <span>+</span></div>
+        <div class="faq-a">بكل سرور! نفتح أبوابنا للزيارات التعريفية يومي الجمعة والسبت من الساعة 10 صباحاً.</div>
+    </div>
+    <div class="faq-box" onclick="toggleFaq(this)">
+        <div class="faq-q">ماذا عن الوجبات الخاصة أو الأدوية؟ <span>+</span></div>
+        <div class="faq-a">لدينا طاقم مدرب لتقديم الأدوية في مواعيدها، ونلتزم بأي نظام غذائي خاص يطلبه المالك.</div>
+    </div>
+</section>
+
+<section id="contact">
+    <h2>تواصل معنا</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px;">
+        <div>
+            <h3>بيانات الاتصال</h3>
+            <p>📍 العنوان: شارع الطبيعة، بناية 10 - عمان</p>
+            <p>📞 الهاتف: 12345678</p>
+            <p>📧 الإيميل: hello@lovinghomes.com</p>
+        </div>
+        <form onsubmit="event.preventDefault(); alert('تم استلام رسالتك بنجاح!');">
+            <input type="text" placeholder="الاسم الكامل" required>
+            <input type="email" placeholder="البريد الإلكتروني" required>
+            <textarea rows="4" placeholder="كيف يمكننا مساعدتك؟" required></textarea>
+            <button type="submit">إرسال الرسالة</button>
+        </form>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 جميع الحقوق محفوظة لـ فندق Loving Homes للكلاب</p>
+</footer>
+
+<script>
+    function showPage(pageId) {
+        document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+        document.getElementById(pageId).classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleFaq(el) {
+        const ans = el.querySelector('.faq-a');
+        const span = el.querySelector('span');
+        const isOpen = ans.style.display === "block";
+        ans.style.display = isOpen ? "none" : "block";
+        span.innerText = isOpen ? "+" : "-";
+    }
+</script>
+
+</body>
+</html>
